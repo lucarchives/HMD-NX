@@ -2,7 +2,7 @@
 
 Unofficial offline port of the Android version of How Many Dudes for a modded Nintendo Switch.
 
-**Download:** [HowManyDudes-NX-0.7.1.zip](HowManyDudes-NX-0.7.1.zip)
+**Download:** see [Releases](https://github.com/lucarchives/HMD-NX/releases) (also in the repository: [HowManyDudes-NX-0.7.1.zip](HowManyDudes-NX-0.7.1.zip))
 
 ```
 How Many Dudes NX 0.7.1 - unofficial offline port for Nintendo Switch
@@ -82,3 +82,27 @@ Notes
   check is not faked or bypassed: it is simply absent, as on a device
   without it.
 ```
+
+## Building from source
+
+Requirements: devkitPro with devkitA64 and libnx (the Mesa, EGL and
+libdrm_nouveau libraries the port links against are in `projet/vendor`).
+
+```bash
+export DEVKITPRO=/opt/devkitpro
+cd projet && make
+```
+
+The output is `projet/hmd.nro`.
+
+| Path | Content |
+|---|---|
+| `projet/source/` | The port: ELF loader, bionic libc layer, threads, files, fake JNI/Java, GameMaker runner host (`gm_*.c`), audio, GL helpers |
+| `projet/tools/` | Helper scripts (binding plan generator, profile resolver) |
+| `projet/vendor/switch/` | Mesa / EGL / libdrm_nouveau headers and static libraries for the Switch |
+| `validation/` | Host-side tests and SD card preparation scripts |
+| `docs/` | Development notes (in French): approach, change log per version |
+
+No game files are in this repository. The game's Play protection module
+(`libpairipcore.so`) is neither loaded nor bypassed, and the game's licence
+check is not faked.

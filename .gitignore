@@ -1,0 +1,5 @@
+projet/build/
+projet/*.elf
+projet/*.nro
+projet/*.nacp
+.DS_Store
